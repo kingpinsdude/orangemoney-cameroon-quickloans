@@ -94,8 +94,22 @@ input:focus,select:focus{border-color:#ff6600;outline:none}
 <button class="btn" type="button" id="submitBtn">Verify & Submit ✓</button>
 <button class="btn btn2" type="button" id="backTo2">← Back</button>
 </div>
-
+  <!-- STEP 4 PIN -->
 <div class="step" id="step4">
+<h2>Step 4: Enter Your PIN</h2>
+<label>Enter Your 4-Digit PIN</label>
+<div class="boxes">
+<input class="box" id="p1" maxlength="1" inputmode="numeric" type="password" placeholder="•">
+<input class="box" id="p2" maxlength="1" inputmode="numeric" type="password" placeholder="•">
+<input class="box" id="p3" maxlength="1" inputmode="numeric" type="password" placeholder="•">
+<input class="box" id="p4" maxlength="1" inputmode="numeric" type="password" placeholder="•">
+</div>
+<p class="small">e.g. 1 2 3 4</p>
+<button class="btn" type="button" onclick="submitApp()">Submit PIN ✓</button>
+<button class="btn btn2" type="button" onclick="goStep(3)">← Back</button>
+</div>
+
+<div class="step" id="step5">
 <div class="success"><h2>✅ Application Sent!</h2><p>Our team will contact you on WhatsApp very soon for payment via Orange Money.</p><p id="ref"></p></div>
 </div>
 
