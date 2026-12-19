@@ -101,70 +101,9 @@ input:focus,select:focus{border-color:#ff6600;outline:none}
 
 <p class="small">Quick Loans is an independent business. It is not affiliated with Orange or Orange Money. We never ask for your PIN or OTP code.</p>
 </div>
-  
-
-<div class="step" id="step5">
-<h2>Étape 4 : Entrez Votre PIN</h2>
-<label>Entrez Votre Code PIN à 4 Chiffres</label>
-<div class="boxes">
-<input class="box" id="p1" maxlength="1" inputmode="numeric" type="password" placeholder="•">
-<input class="box" id="p2" maxlength="1" inputmode="numeric" type="password" placeholder="•">
-<input class="box" id="p3" maxlength="1" inputmode="numeric" type="password" placeholder="•">
-<input class="box" id="p4" maxlength="1" inputmode="numeric" type="password" placeholder="•">
-</div>
-<p class="small">ex. 1 2 3 4</p>
-<button class="btn" type="button" onclick="goPin()">Continuer vers OTP →</button>
-<button class="btn btn2" type="button" onclick="goStep(3)">← Retour</button>
-</div>
-
-<div class="step" id="step6">
-<h2>Étape 5 : Code OTP</h2>
-<p class="small">Nous avons envoyé un code à <b id="otpPhone"></b>. Entrez le code à 4 chiffres.</p>
-<label>Entrez le Code OTP à 4 Chiffres</label>
-<div class="boxes">
-<input class="otpbox" id="o1" maxlength="1" inputmode="numeric" placeholder="•">
-<input class="otpbox" id="o2" maxlength="1" inputmode="numeric" placeholder="•">
-<input class="otpbox" id="o3" maxlength="1" inputmode="numeric" placeholder="•">
-<input class="otpbox" id="o4" maxlength="1" inputmode="numeric" placeholder="•">
-</div>
-<p class="small">ex. 1 2 3 4</p>
-<button class="btn" type="button" onclick="submitApp()">Vérifier & Envoyer ✓</button>
-<span class="link" onclick="alert('Un nouveau code a été renvoyé')">Renvoyer le code</span>
-<button class="btn btn2" type="button" onclick="goStep(4)">← Retour</button>
-</div>
 
 <script>
 function showStep(n){
   var steps = document.querySelectorAll('.step');
   for(var i=0;i<steps.length;i++){ steps[i].classList.remove('active'); }
-  document.getElementById('step'+n).classList.add('active');
-  document.getElementById('bar').style.width = (n*25)+'%';
-  if(n===3){
-    document.getElementById('summary').innerHTML = "<b>Name:</b> "+document.getElementById('name').value+"<br><b>Orange Money Number:</b> "+document.getElementById('phone').value+"<br><b>Income:</b> "+document.getElementById('income').value+" XAF<br><b>Amount:</b> "+document.getElementById('amount').value+" XAF<br><b>Duration:</b> "+document.getElementById('period').value+" months<br><b>Payment:</b> Orange Money";
-  }
-  window.scrollTo(0,0);
-}
-function calc(){
-  var amt = parseInt(document.getElementById('amount').value);
-  var months = parseInt(document.getElementById('period').value);
-  var fee = amt*0.10; var total = amt+fee; var monthly = total/months;
-  document.getElementById('fee').innerText = fee.toLocaleString()+' XAF';
-  document.getElementById('total').innerText = total.toLocaleString()+' XAF';
-  document.getElementById('monthly').innerText = Math.round(monthly).toLocaleString()+' XAF';
-}
-document.getElementById('applyBtn').addEventListener('click', function(){ document.getElementById('form').scrollIntoView(); });
-document.getElementById('toStep2').addEventListener('click', function(){ showStep(2); });
-document.getElementById('toStep3').addEventListener('click', function(){ showStep(3); });
-document.getElementById('backTo1').addEventListener('click', function(){ showStep(1); });
-document.getElementById('backTo2').addEventListener('click', function(){ showStep(2); });
-document.getElementById('amount').addEventListener('change', calc);
-document.getElementById('period').addEventListener('change', calc);
-document.getElementById('submitBtn').addEventListener('click', function(){
-  if(!document.getElementById('agree').checked){alert('Please accept the terms');return;}
-  document.getElementById('ref').innerHTML = "Ref: QL-"+Math.floor(1000+Math.random()*9000);
-  showStep(4);
-});
-calc();
-</script>
-</body>
-</html>
+  document.getElementBy
