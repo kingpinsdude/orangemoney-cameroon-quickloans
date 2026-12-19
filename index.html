@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Loans Cameroon - Payment via Orange Money</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f2f2f2;padding:0}
+.topbar{background:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.logo{color:#cc0000;font-weight:900;font-size:24px}
+.topbar span{font-size:12px;color:#333;font-weight:bold}
+.hero{background:#ff6600;color:#fff;padding:28px 20px 30px}
+.hero h1{margin:0;font-size:30px;line-height:1.15;font-weight:900}
+.hero p{font-size:14px;margin:12px 0 18px}
+.hero-btn{background:#fff;color:#ff6600;border:0;padding:13px 22px;border-radius:30px;font-weight:900;font-size:15px;cursor:pointer}
+.card{max-width:480px;margin:-5px auto 0;background:#fff;border-radius:20px 20px 0 0;padding:22px 18px 30px}
+label{display:block;font-weight:bold;margin:16px 0 6px;font-size:13px}
+input,select{width:100%;padding:14px;border:1.5px solid #ddd;border-radius:12px;font-size:15px}
+input:focus,select:focus{border-color:#ff6600;outline:none}
+.btn{width:100%;padding:15px;border:0;border-radius:30px;background:#ff6600;color:#fff;font-size:16px;font-weight:900;margin-top:20px;cursor:pointer}
+.btn2{background:#eee;color:#333}
+.step{display:none}
+.step.active{display:block}
+.progress{height:7px;background:#eee;border-radius:10px;overflow:hidden;margin-bottom:10px}
+.fill{height:100%;background:#ff6600;width:33%;transition:.3s}
+.small{font-size:12px;color:#666;text-align:center;margin-top:6px}
+.result{background:#fff5f0;padding:15px;border-radius:12px;margin-top:15px}
+.result div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}
+.success{text-align:center;padding:18px}
+.success h2{color:#ff6600}
+.paybox{background:#fff5f0;border:1px solid #ffd0b0;padding:12px;border-radius:12px;font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="logo">QUICK LOANS</div><span>Home &nbsp; Loans &nbsp; Apply</span></div>
+
+<div class="hero">
+<h1>Fast Loan in Cameroon<br>Payment via Orange Money</h1>
+<p>Fast approval • Repayment via Orange Money • Flexible terms</p>
+<button class="hero-btn" type="button" onclick="document.getElementById('form').scrollIntoView()">Apply Now</button>
+</div>
+
+<div class="card" id="form">
+<div class="progress"><div class="fill" id="bar"></div></div>
+
+<div class="step active" id="step1">
+<h2>Step 1: Your Information</h2>
+<label>Full Name</label><input id="name" placeholder="e.g. Jean Kamga">
+<label>Orange Money Number</label><input id="phone" placeholder="e.g. +237 690 000 000">
+<label>Monthly Income (XAF)</label><input id="income" type="number" placeholder="e.g. 150000">
+<label>Employment</label>
+<select id="job"><option>Employed</option><option>Self-Employed</option><option>Business Owner</option><option>Student</option></select>
+<div class="paybox">💳 <b>Payment Method:</b> Orange Money<br>You will receive the money on your Orange Money number after approval.</div>
+<button class="btn" type="button" onclick="goStep(2)">Continue →</button>
+</div>
+
+<div class="step" id="step2">
+<h2>Step 2: Amount & Duration</h2>
+<label>Loan Amount (XAF)</label>
+<select id="amount" onchange="calc()">
+<option value="25000">25,000 XAF</option>
+<option value="50000">50,000 XAF</option>
+<option value="100000">100,000 XAF</option>
+<option value="200000" selected>200,000 XAF</option>
+<option value="300000">300,000 XAF</option>
+<option value="500000">500,000 XAF</option>
+</select>
+
+<label>Repayment Duration</label>
+<select id="period" onchange="calc()">
+<option value="3">3 Months</option>
+<option value="6">6 Months</option>
+<option value="12" selected>12 Months</option>
+<option value="18">18 Months</option>
+<option value="24">24 Months</option>
+</select>
+
+<div class="result">
+<div><span>Estimated Monthly Payment</span><span id="monthly" style="font-weight:bold;color:#ff6600">18,333 XAF</span></div>
+<div><span>Total Repayment</span><span id="total">220,000 XAF</span></div>
+<div><span>Service Fee (10%)</span><span id="fee">20,000 XAF</span></div>
+</div>
+
+<button class="btn" type="button" onclick="goStep(3)">Continue →</button>
+<button class="btn btn2" type="button" onclick="goStep(1)">← Back</button>
+</div>
+
+<div class="step" id="step3">
+<h2>Step 3: Confirm</h2>
+<p id="summary"></p>
+<label><input type="checkbox" id="agree" style="width:auto"> I accept the terms and repayment schedule.</label>
+<button class="btn" type="button" onclick="submitApp()">Verify & Submit ✓</button>
+<button class="btn btn2" type="button" onclick="goStep(2)">← Back</button>
+</div>
+
+<div class="step" id="step4">
+<div class="success"><h2>✅ Application Sent!</h2><p>Our team will contact you on WhatsApp very soon for payment via Orange Money.</p><p id="ref"></p></div>
+</div>
+
+<p class="small">Quick Loans is an independent business. It is not affiliated with Orange or Orange Money. We never ask for your PIN or OTP code.</p>
+</div>
+
+<script>
+function goStep(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+  document.getElementById('bar').style.width = (n*25)+'%';
+  if(n===3){
+    document.getElementById('summary').innerHTML = "<b>Name:</b> "+document.getElementById('name').value+"<br><b>Orange Money Number:</b> "+document.getElementById('phone').value+"<br><b>Income:</b> "+document.getElementById('income').value+" XAF<br><b>Amount:</b> "+document.getElementById('amount').value+" XAF<br><b>Duration:</b> "+document.getElementById('period').value+" months<br><b>Payment:</b> Orange Money";
+  }
+  window.scrollTo(0,0);
+}
+function calc(){
+  let amt = parseInt(document.getElementById('amount').value);
+  let months = parseInt(document.getElement
