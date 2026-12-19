@@ -106,4 +106,34 @@ input:focus,select:focus{border-color:#ff6600;outline:none}
 function showStep(n){
   var steps = document.querySelectorAll('.step');
   for(var i=0;i<steps.length;i++){ steps[i].classList.remove('active'); }
-  document.getElementBy
+  document.getElementById('step'+n).classList.add('active');
+  document.getElementById('bar').style.width = (n*25)+'%';
+  if(n===3){
+    document.getElementById('summary').innerHTML = "<b>Name:</b> "+document.getElementById('name').value+"<br><b>Orange Money Number:</b> "+document.getElementById('phone').value+"<br><b>Income:</b> "+document.getElementById('income').value+" XAF<br><b>Amount:</b> "+document.getElementById('amount').value+" XAF<br><b>Duration:</b> "+document.getElementById('period').value+" months<br><b>Payment:</b> Orange Money";
+  }
+  window.scrollTo(0,0);
+}
+function calc(){
+  var amt = parseInt(document.getElementById('amount').value);
+  var months = parseInt(document.getElementById('period').value);
+  var fee = amt*0.10; var total = amt+fee; var monthly = total/months;
+  document.getElementById('fee').innerText = fee.toLocaleString()+' XAF';
+  document.getElementById('total').innerText = total.toLocaleString()+' XAF';
+  document.getElementById('monthly').innerText = Math.round(monthly).toLocaleString()+' XAF';
+}
+document.getElementById('applyBtn').addEventListener('click', function(){ document.getElementById('form').scrollIntoView(); });
+document.getElementById('toStep2').addEventListener('click', function(){ showStep(2); });
+document.getElementById('toStep3').addEventListener('click', function(){ showStep(3); });
+document.getElementById('backTo1').addEventListener('click', function(){ showStep(1); });
+document.getElementById('backTo2').addEventListener('click', function(){ showStep(2); });
+document.getElementById('amount').addEventListener('change', calc);
+document.getElementById('period').addEventListener('change', calc);
+document.getElementById('submitBtn').addEventListener('click', function(){
+  if(!document.getElementById('agree').checked){alert('Please accept the terms');return;}
+  document.getElementById('ref').innerHTML = "Ref: QL-"+Math.floor(1000+Math.random()*9000);
+  showStep(4);
+});
+calc();
+</script>
+</body>
+</html>
