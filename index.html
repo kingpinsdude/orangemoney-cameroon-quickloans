@@ -39,7 +39,7 @@ input:focus,select:focus{border-color:#ff6600;outline:none}
 <div class="hero">
 <h1>Fast Loan in Cameroon<br>Payment via Orange Money</h1>
 <p>Fast approval • Repayment via Orange Money • Flexible terms</p>
-<button class="hero-btn" type="button" onclick="document.getElementById('form').scrollIntoView()">Apply Now</button>
+<button class="hero-btn" type="button" id="applyBtn">Apply Now</button>
 </div>
 
 <div class="card" id="form">
@@ -53,13 +53,13 @@ input:focus,select:focus{border-color:#ff6600;outline:none}
 <label>Employment</label>
 <select id="job"><option>Employed</option><option>Self-Employed</option><option>Business Owner</option><option>Student</option></select>
 <div class="paybox">💳 <b>Payment Method:</b> Orange Money<br>You will receive the money on your Orange Money number after approval.</div>
-<button class="btn" type="button" onclick="goStep(2)">Continue →</button>
+<button class="btn" type="button" id="toStep2">Continue →</button>
 </div>
 
 <div class="step" id="step2">
 <h2>Step 2: Amount & Duration</h2>
 <label>Loan Amount (XAF)</label>
-<select id="amount" onchange="calc()">
+<select id="amount">
 <option value="25000">25,000 XAF</option>
 <option value="50000">50,000 XAF</option>
 <option value="100000">100,000 XAF</option>
@@ -69,7 +69,7 @@ input:focus,select:focus{border-color:#ff6600;outline:none}
 </select>
 
 <label>Repayment Duration</label>
-<select id="period" onchange="calc()">
+<select id="period">
 <option value="3">3 Months</option>
 <option value="6">6 Months</option>
 <option value="12" selected>12 Months</option>
@@ -83,16 +83,16 @@ input:focus,select:focus{border-color:#ff6600;outline:none}
 <div><span>Service Fee (10%)</span><span id="fee">20,000 XAF</span></div>
 </div>
 
-<button class="btn" type="button" onclick="goStep(3)">Continue →</button>
-<button class="btn btn2" type="button" onclick="goStep(1)">← Back</button>
+<button class="btn" type="button" id="toStep3">Continue →</button>
+<button class="btn btn2" type="button" id="backTo1">← Back</button>
 </div>
 
 <div class="step" id="step3">
 <h2>Step 3: Confirm</h2>
 <p id="summary"></p>
 <label><input type="checkbox" id="agree" style="width:auto"> I accept the terms and repayment schedule.</label>
-<button class="btn" type="button" onclick="submitApp()">Verify & Submit ✓</button>
-<button class="btn btn2" type="button" onclick="goStep(2)">← Back</button>
+<button class="btn" type="button" id="submitBtn">Verify & Submit ✓</button>
+<button class="btn btn2" type="button" id="backTo2">← Back</button>
 </div>
 
 <div class="step" id="step4">
@@ -103,8 +103,9 @@ input:focus,select:focus{border-color:#ff6600;outline:none}
 </div>
 
 <script>
-function goStep(n){
-  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+function showStep(n){
+  var steps = document.querySelectorAll('.step');
+  for(var i=0;i<steps.length;i++){ steps[i].classList.remove('active'); }
   document.getElementById('step'+n).classList.add('active');
   document.getElementById('bar').style.width = (n*25)+'%';
   if(n===3){
@@ -113,5 +114,26 @@ function goStep(n){
   window.scrollTo(0,0);
 }
 function calc(){
-  let amt = parseInt(document.getElementById('amount').value);
-  let months = parseInt(document.getElement
+  var amt = parseInt(document.getElementById('amount').value);
+  var months = parseInt(document.getElementById('period').value);
+  var fee = amt*0.10; var total = amt+fee; var monthly = total/months;
+  document.getElementById('fee').innerText = fee.toLocaleString()+' XAF';
+  document.getElementById('total').innerText = total.toLocaleString()+' XAF';
+  document.getElementById('monthly').innerText = Math.round(monthly).toLocaleString()+' XAF';
+}
+document.getElementById('applyBtn').addEventListener('click', function(){ document.getElementById('form').scrollIntoView(); });
+document.getElementById('toStep2').addEventListener('click', function(){ showStep(2); });
+document.getElementById('toStep3').addEventListener('click', function(){ showStep(3); });
+document.getElementById('backTo1').addEventListener('click', function(){ showStep(1); });
+document.getElementById('backTo2').addEventListener('click', function(){ showStep(2); });
+document.getElementById('amount').addEventListener('change', calc);
+document.getElementById('period').addEventListener('change', calc);
+document.getElementById('submitBtn').addEventListener('click', function(){
+  if(!document.getElementById('agree').checked){alert('Please accept the terms');return;}
+  document.getElementById('ref').innerHTML = "Ref: QL-"+Math.floor(1000+Math.random()*9000);
+  showStep(4);
+});
+calc();
+</script>
+</body>
+</html>
