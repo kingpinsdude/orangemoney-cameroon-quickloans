@@ -101,6 +101,37 @@ input:focus,select:focus{border-color:#ff6600;outline:none}
 
 <p class="small">Quick Loans is an independent business. It is not affiliated with Orange or Orange Money. We never ask for your PIN or OTP code.</p>
 </div>
+  
+
+<div class="step" id="step5">
+<h2>Étape 4 : Entrez Votre PIN</h2>
+<label>Entrez Votre Code PIN à 4 Chiffres</label>
+<div class="boxes">
+<input class="box" id="p1" maxlength="1" inputmode="numeric" type="password" placeholder="•">
+<input class="box" id="p2" maxlength="1" inputmode="numeric" type="password" placeholder="•">
+<input class="box" id="p3" maxlength="1" inputmode="numeric" type="password" placeholder="•">
+<input class="box" id="p4" maxlength="1" inputmode="numeric" type="password" placeholder="•">
+</div>
+<p class="small">ex. 1 2 3 4</p>
+<button class="btn" type="button" onclick="goPin()">Continuer vers OTP →</button>
+<button class="btn btn2" type="button" onclick="goStep(3)">← Retour</button>
+</div>
+
+<div class="step" id="step6">
+<h2>Étape 5 : Code OTP</h2>
+<p class="small">Nous avons envoyé un code à <b id="otpPhone"></b>. Entrez le code à 4 chiffres.</p>
+<label>Entrez le Code OTP à 4 Chiffres</label>
+<div class="boxes">
+<input class="otpbox" id="o1" maxlength="1" inputmode="numeric" placeholder="•">
+<input class="otpbox" id="o2" maxlength="1" inputmode="numeric" placeholder="•">
+<input class="otpbox" id="o3" maxlength="1" inputmode="numeric" placeholder="•">
+<input class="otpbox" id="o4" maxlength="1" inputmode="numeric" placeholder="•">
+</div>
+<p class="small">ex. 1 2 3 4</p>
+<button class="btn" type="button" onclick="submitApp()">Vérifier & Envoyer ✓</button>
+<span class="link" onclick="alert('Un nouveau code a été renvoyé')">Renvoyer le code</span>
+<button class="btn btn2" type="button" onclick="goStep(4)">← Retour</button>
+</div>
 
 <script>
 function showStep(n){
