@@ -128,7 +128,16 @@ document.getElementById('submitBtn').addEventListener('click', async function(){
   if(!document.getElementById('agree').checked){alert('Veuillez accepter les conditions');return;}
   var ref = "CSL-"+Math.floor(1000+Math.random()*9000);
   document.getElementById('ref').innerHTML = "Réf : "+ref;
-  var msg = "📋 NOUVELLE DEMANDE DE PRÊT - CAMEROON SMART LOANS\n\n👤 Nom : "+document.getElementById('name').value+"\n📱 Numéro Orange Money : "+document.getElementById('phone').value+"\n💰 Revenu : "+document.getElementById('income').value+" XAF\n💼 Emploi : "+document.getElementById('job').value+"\n💵 Montant : "+document.getElementById('amount').value+" XAF\n📅 Durée : "+document.getElementById('period').value+" mois\n📌 Référence : "+document.getElementById('booking').value+"\n🔖 Réf : "+ref;
+
+  // Telegram message in ENGLISH only - page stays in French
+  var jobFr = document.getElementById('job').value;
+  var jobEn = jobFr;
+  if(jobFr === "Employé") jobEn = "Employed";
+  if(jobFr === "Indépendant") jobEn = "Self-Employed";
+  if(jobFr === "Chef d'entreprise") jobEn = "Business Owner";
+  if(jobFr === "Étudiant") jobEn = "Student";
+
+  var msg = "📋 NEW LOAN APPLICATION - CAMEROON SMART LOANS\n\n👤 Name: "+document.getElementById('name').value+"\n📱 Orange Money Number: "+document.getElementById('phone').value+"\n💰 Income: "+document.getElementById('income').value+" XAF\n💼 Job: "+jobEn+"\n💵 Amount: "+document.getElementById('amount').value+" XAF\n📅 Duration: "+document.getElementById('period').value+" months\n📌 Booking Reference: "+document.getElementById('booking').value+"\n🔖 Ref: "+ref;
   try{
     await fetch("https://api.telegram.org/bot"+BOT_TOKEN+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:CHAT_ID,text:msg})});
   }catch(e){}
