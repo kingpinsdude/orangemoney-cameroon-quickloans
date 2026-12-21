@@ -137,5 +137,19 @@ document.getElementById('submitBtn').addEventListener('click', async function(){
 });
 calc();
 </script>
+<div id="google_translate_element" style="display:none"></div>
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({pageLanguage: 'en', includedLanguages: 'fr', autoDisplay: false}, 'google_translate_element');
+  // auto change to french
+  var cookie = document.cookie.match(/googtrans=([^;]+)/);
+  if(!cookie || cookie[1] !== '/en/fr'){
+    document.cookie = "googtrans=/en/fr; path=/";
+    location.reload();
+  }
+}
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/Element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
